@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduPro ERP — School Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --primary: #1a56db;
+  --primary-dark: #1140a6;
+  --primary-light: #e8f0fe;
+  --primary-mid: #3b82f6;
+  --accent: #f59e0b;
+  --accent-light: #fef3c7;
+  --success: #10b981;
+  --success-light: #d1fae5;
+  --danger: #ef4444;
+  --danger-light: #fee2e2;
+  --warning: #f59e0b;
+  --warning-light: #fffbeb;
+  --purple: #8b5cf6;
+  --purple-light: #ede9fe;
+  --bg: #f0f4ff;
+  --sidebar-bg: #0d1f3c;
+  --sidebar-text: #94a3b8;
+  --sidebar-active: #1a56db;
+  --card: #ffffff;
+  --text: #111827;
+  --text-muted: #6b7280;
+  --text-light: #9ca3af;
+  --border: #e5e7eb;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 10px 30px rgba(0,0,0,0.08);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --sidebar-w: 260px;
+  --header-h: 64px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── LAYOUT ─── */
+.layout { display: flex; min-height: 100vh; }
+
+/* ─── SIDEBAR ─── */
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--sidebar-bg);
+  position: fixed;
+  top: 0; left: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: transform .3s cubic-bezier(.4,0,.2,1), width .3s;
+  z-index: 100;
+  overflow: hidden;
+}
+.sidebar-logo {
+  padding: 20px 20px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.logo-icon {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, var(--primary), #60a5fa);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: white; flex-shrink: 0;
+}
+.logo-text { color: white; }
+.logo-text strong { display: block; font-size: 15px; font-weight: 700; letter-spacing: -.2px; }
+.logo-text span { font-size: 11px; color: #64748b; }
+
+.portal-badge {
+  margin: 12px 16px 8px;
+  background: rgba(255,255,255,.06);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.portal-badge select {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 12px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  outline: none;
+}
+.portal-badge select option { background: #1e293b; color: white; }
+
+.sidebar-nav { flex: 1; overflow-y: auto; padding: 8px 0; }
+.sidebar-nav::-webkit-scrollbar { width: 4px; }
+.sidebar-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,.1); border-radius: 4px; }
+
+.nav-section { padding: 8px 16px 4px; }
+.nav-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #475569;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  margin: 1px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all .2s;
+  color: var(--sidebar-text);
+  font-size: 13.5px;
+  font-weight: 500;
+  user-select: none;
+}
+.nav-item:hover { background: rgba(255,255,255,.06); color: #e2e8f0; }
+.nav-item.active { background: var(--primary); color: white; box-shadow: 0 4px 12px rgba(26,86,219,.4); }
+.nav-item i { width: 18px; text-align: center; font-size: 14px; }
+.nav-badge {
+  margin-left: auto;
+  background: var(--danger);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 20px;
+}
+
+.sidebar-footer {
+  padding: 12px 16px;
+  border-top: 1px solid rgba(255,255,255,.07);
+}
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(255,255,255,.05);
+}
+.user-avatar {
+  width: 34px; height: 34px;
+  background: linear-gradient(135deg, #1a56db, #60a5fa);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 13px; font-weight: 700; flex-shrink: 0;
+}
+.user-info { flex: 1; min-width: 0; }
+.user-info strong { display: block; font-size: 12.5px; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.user-info span { font-size: 11px; color: #64748b; }
+
+/* ─── MAIN CONTENT ─── */
+.main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: margin-left .3s;
+}
+
+/* ─── TOPBAR ─── */
+.topbar {
+  height: var(--header-h);
+  background: white;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 1px 0 var(--border);
+}
+.topbar-left { display: flex; align-items: center; gap: 12px; flex: 1; }
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: var(--text);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+}
+.topbar-title { font-size: 17px; font-weight: 700; color: var(--text); }
+.topbar-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 12px;
+  max-width: 280px;
+  flex: 1;
+}
+.topbar-search input {
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--text);
+  outline: none;
+  width: 100%;
+}
+.topbar-search input::placeholder { color: var(--text-light); }
+.topbar-search i { color: var(--text-light); font-size: 13px; }
+
+.topbar-right { display: flex; align-items: center; gap: 8px; }
+.icon-btn {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: white;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 14px;
+  position: relative;
+  transition: all .2s;
+}
+.icon-btn:hover { background: var(--bg); color: var(--primary); }
+.notif-dot {
+  position: absolute;
+  top: 6px; right: 6px;
+  width: 7px; height: 7px;
+  background: var(--danger);
+  border-radius: 50%;
+  border: 2px solid white;
+}
+.date-chip {
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+
+/* ─── PAGE CONTENT ─── */
+.page-content {
+  flex: 1;
+  padding: 24px;
+  max-width: 1400px;
+  width: 100%;
+}
+
+/* ─── SECTION ─── */
+.section { display: none; }
+.section.active { display: block; animation: fadeIn .3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.page-header-left h2 { font-size: 22px; font-weight: 800; color: var(--text); }
+.page-header-left p { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+.page-header-right { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ─── BUTTONS ─── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  transition: all .2s;
+  white-space: nowrap;
+}
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(26,86,219,.3); }
+.btn-outline { background: white; color: var(--text); border: 1px solid var(--border); }
+.btn-outline:hover { background: var(--bg); }
+.btn-success { background: var(--success); color: white; }
+.btn-success:hover { background: #059669; }
+.btn-danger { background: var(--danger); color: white; }
+.btn-sm { padding: 5px 10px; font-size: 12px; }
+
+/* ─── CARDS ─── */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  border: 1px solid rgba(0,0,0,.04);
+}
+
+/* ─── STAT CARDS ─── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  border: 1px solid rgba(0,0,0,.04);
+  transition: transform .2s, box-shadow .2s;
+  cursor: default;
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.stat-icon {
+  width: 46px; height: 46px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.stat-body { flex: 1; min-width: 0; }
+.stat-label { font-size: 12px; color: var(--text-muted); font-weight: 500; margin-bottom: 4px; }
+.stat-value { font-size: 22px; font-weight: 800; color: var(--text); line-height: 1; }
+.stat-trend { font-size: 11px; margin-top: 4px; font-weight: 600; }
+.trend-up { color: var(--success); }
+.trend-down { color: var(--danger); }
+
+/* ─── GRID LAYOUTS ─── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid-3-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+
+/* ─── TABLES ─── */
+.table-wrap { overflow-x: auto; border-radius: var(--radius-sm); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+thead { background: #f8faff; }
+thead th {
+  padding: 11px 14px;
+  text-align: left;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+tbody td {
+  padding: 11px 14px;
+  border-bottom: 1px solid #f3f4f6;
+  color: var(--text);
+  vertical-align: middle;
+}
+tbody tr:hover { background: #fafbff; }
+tbody tr:last-child td { border-bottom: none; }
+
+/* ─── BADGES ─── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.badge-success { background: var(--success-light); color: #065f46; }
+.badge-danger { background: var(--danger-light); color: #991b1b; }
+.badge-warning { background: var(--warning-light); color: #92400e; }
+.badge-primary { background: var(--primary-light); color: var(--primary-dark); }
+.badge-purple { background: var(--purple-light); color: #5b21b6; }
+.badge-gray { background: #f3f4f6; color: #4b5563; }
+
+/* ─── SEARCH BAR ─── */
+.search-filter {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.search-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  flex: 1;
+  min-width: 200px;
+}
+.search-input input {
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  width: 100%;
+  color: var(--text);
+}
+.search-input input::placeholder { color: var(--text-light); }
+.search-input i { color: var(--text-light); }
+
+/* ─── AVATAR ─── */
+.avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+
+/* ─── ACTION BUTTONS IN TABLES ─── */
+.table-actions { display: flex; gap: 6px; align-items: center; }
+.action-btn {
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: white;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-muted);
+  transition: all .2s;
+}
+.action-btn:hover.view { background: var(--primary-light); color: var(--primary); border-color: var(--primary-light); }
+.action-btn:hover.edit { background: var(--warning-light); color: var(--warning); border-color: var(--warning-light); }
+.action-btn:hover.del { background: var(--danger-light); color: var(--danger); border-color: var(--danger-light); }
+
+/* ─── ACTIVITY FEED ─── */
+.activity-list { display: flex; flex-direction: column; gap: 0; }
+.activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+.activity-item:last-child { border-bottom: none; }
+.activity-dot {
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.activity-body { flex: 1; }
+.activity-body strong { font-size: 13.5px; font-weight: 600; display: block; }
+.activity-body span { font-size: 12px; color: var(--text-muted); }
+.activity-time { font-size: 11.5px; color: var(--text-light); white-space: nowrap; }
+
+/* ─── EVENT CARDS ─── */
+.event-list { display: flex; flex-direction: column; gap: 10px; }
+.event-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  background: var(--bg);
+  border-radius: 8px;
+  border-left: 3px solid var(--primary);
+}
+.event-date {
+  text-align: center;
+  min-width: 42px;
+  background: white;
+  border-radius: 8px;
+  padding: 4px 6px;
+  box-shadow: var(--shadow);
+}
+.event-date .day { font-size: 18px; font-weight: 800; color: var(--primary); line-height: 1; }
+.event-date .mon { font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+.event-body strong { font-size: 13px; font-weight: 700; display: block; }
+.event-body span { font-size: 12px; color: var(--text-muted); }
+
+/* ─── ANNOUNCEMENT ─── */
+.announcement-list { display: flex; flex-direction: column; gap: 10px; }
+.announcement-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  background: var(--bg);
+  border-radius: 8px;
+  border-left: 3px solid var(--accent);
+}
+.announcement-item i { color: var(--accent); margin-top: 2px; }
+.announcement-item strong { font-size: 13px; font-weight: 700; display: block; }
+.announcement-item span { font-size: 12px; color: var(--text-muted); }
+
+/* ─── MODAL ─── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-overlay.open { display: flex; animation: fadeIn .2s; }
+.modal {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.2);
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideUp .3s ease;
+}
+@keyframes slideUp { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 1;
+}
+.modal-header h3 { font-size: 17px; font-weight: 800; }
+.modal-close {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: white;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  color: var(--text-muted);
+  transition: all .2s;
+}
+.modal-close:hover { background: var(--danger-light); color: var(--danger); border-color: var(--danger-light); }
+.modal-body { padding: 24px; }
+
+/* ─── PROFILE ─── */
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background: linear-gradient(135deg, #1a56db 0%, #3b82f6 100%);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  color: white;
+}
+.profile-avatar {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.25);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  font-weight: 800;
+  border: 3px solid rgba(255,255,255,.4);
+  flex-shrink: 0;
+}
+.profile-name { font-size: 20px; font-weight: 800; }
+.profile-sub { font-size: 13px; opacity: .8; margin-top: 2px; }
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.info-item label { font-size: 11.5px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .5px; display: block; margin-bottom: 3px; }
+.info-item span { font-size: 13.5px; font-weight: 500; }
+.summary-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+.summary-box {
+  text-align: center;
+  padding: 14px;
+  background: var(--bg);
+  border-radius: 10px;
+}
+.summary-box .val { font-size: 22px; font-weight: 800; color: var(--primary); }
+.summary-box .lbl { font-size: 11.5px; color: var(--text-muted); font-weight: 500; }
+
+/* ─── CHART PLACEHOLDER ─── */
+.chart-placeholder {
+  height: 200px;
+  background: linear-gradient(135deg, var(--primary-light) 0%, #dbeafe 100%);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--primary);
+  position: relative;
+  overflow: hidden;
+}
+.chart-placeholder::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 140px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 140'%3E%3Cpath d='M0,100 C50,80 100,120 150,70 C200,20 250,90 300,60 C350,30 380,80 400,50 L400,140 L0,140 Z' fill='rgba(26,86,219,.1)'/%3E%3Cpath d='M0,120 C60,100 120,130 180,90 C240,50 280,110 340,80 C370,65 390,85 400,70 L400,140 L0,140 Z' fill='rgba(26,86,219,.07)'/%3E%3C/svg%3E");
+  background-size: cover;
+}
+.chart-placeholder i { font-size: 36px; opacity: .4; position: relative; z-index: 1; }
+.chart-placeholder span { font-size: 13px; font-weight: 600; opacity: .6; position: relative; z-index: 1; }
+
+/* ─── DONUT CHART ─── */
+.donut-chart {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.donut {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: conic-gradient(var(--success) 0% 78%, var(--danger) 78% 90%, var(--warning) 90% 100%);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+}
+.donut::after {
+  content: '';
+  width: 76px; height: 76px;
+  border-radius: 50%;
+  background: white;
+  position: absolute;
+}
+.donut-center { position: relative; z-index: 1; text-align: center; }
+.donut-center strong { font-size: 20px; font-weight: 800; color: var(--text); display: block; }
+.donut-center span { font-size: 10px; color: var(--text-muted); font-weight: 600; }
+.donut-legend { flex: 1; }
+.legend-item { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 12.5px; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+/* ─── FORM ─── */
+.form-group { margin-bottom: 16px; }
+.form-group label { font-size: 12.5px; font-weight: 600; color: var(--text); display: block; margin-bottom: 6px; }
+.form-control {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-family: inherit;
+  color: var(--text);
+  background: white;
+  outline: none;
+  transition: border-color .2s;
+}
+.form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(26,86,219,.1); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* ─── ATTENDANCE GRID ─── */
+.att-grid { display: flex; flex-direction: column; gap: 2px; }
+.att-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  transition: all .2s;
+}
+.att-row:hover { background: #fafbff; }
+.att-name { flex: 1; font-size: 13.5px; font-weight: 500; }
+.att-options { display: flex; gap: 8px; }
+.att-btn {
+  padding: 5px 14px;
+  border-radius: 6px;
+  border: none;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all .2s;
+}
+.att-btn.present { background: var(--success-light); color: #065f46; }
+.att-btn.present.selected { background: var(--success); color: white; }
+.att-btn.absent { background: var(--danger-light); color: #991b1b; }
+.att-btn.absent.selected { background: var(--danger); color: white; }
+
+/* ─── SALARY SLIP ─── */
+.slip-header {
+  text-align: center;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--primary);
+  margin-bottom: 16px;
+}
+.slip-header h3 { font-size: 20px; color: var(--primary); font-weight: 800; }
+.slip-header p { font-size: 12px; color: var(--text-muted); }
+.slip-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 13.5px;
+  border-bottom: 1px dashed #e5e7eb;
+}
+.slip-row:last-child { border-bottom: none; }
+.slip-total {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+  background: var(--primary);
+  color: white;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 15px;
+  margin-top: 12px;
+}
+
+/* ─── NOTIFICATION ITEM ─── */
+.notif-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  background: white;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  margin-bottom: 8px;
+  transition: all .2s;
+}
+.notif-item:hover { box-shadow: var(--shadow); }
+.notif-item.unread { border-left: 3px solid var(--primary); }
+.notif-icon {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+.notif-body strong { font-size: 13.5px; font-weight: 700; display: block; }
+.notif-body span { font-size: 12.5px; color: var(--text-muted); display: block; margin-top: 2px; }
+.notif-meta { margin-left: auto; font-size: 11.5px; color: var(--text-light); white-space: nowrap; }
+
+/* ─── SETTINGS ─── */
+.settings-section { margin-bottom: 24px; }
+.settings-section h4 { font-size: 15px; font-weight: 700; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+.setting-row:last-child { border-bottom: none; }
+.setting-info strong { font-size: 13.5px; font-weight: 600; display: block; }
+.setting-info span { font-size: 12px; color: var(--text-muted); }
+.toggle {
+  width: 44px; height: 24px;
+  background: #e5e7eb;
+  border-radius: 12px;
+  position: relative;
+  cursor: pointer;
+  transition: background .2s;
+}
+.toggle.on { background: var(--primary); }
+.toggle::after {
+  content: '';
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: white;
+  transition: transform .2s;
+  box-shadow: 0 1px 4px rgba(0,0,0,.2);
+}
+.toggle.on::after { transform: translateX(20px); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .grid-3-1 { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); box-shadow: 4px 0 20px rgba(0,0,0,.3); }
+  .main { margin-left: 0; }
+  .menu-toggle { display: flex; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .page-content { padding: 16px; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .info-grid { grid-template-columns: 1fr; }
+  .date-chip, .topbar-search { display: none; }
+  .summary-row { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .summary-row { grid-template-columns: 1fr 1fr; }
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.4);
+  z-index: 99;
+  display: none;
+}
+.overlay.open { display: block; }
+
+/* ─── PROGRESS BAR ─── */
+.progress-bar { height: 6px; background: #e5e7eb; border-radius: 4px; overflow: hidden; margin-top: 4px; }
+.progress-fill { height: 100%; border-radius: 4px; transition: width 1s ease; }
+
+/* ─── CLASS CARD ─── */
+.class-card {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(0,0,0,.04);
+  overflow: hidden;
+  transition: transform .2s, box-shadow .2s;
+}
+.class-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.class-card-header {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.class-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  color: white;
+}
+.class-card-body { padding: 0 20px 16px; }
+.class-meta { display: flex; gap: 12px; flex-wrap: wrap; }
+.class-meta span { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+
+/* ─── TIMETABLE ─── */
+.timetable { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+.timetable th {
+  background: var(--primary);
+  color: white;
+  padding: 10px 12px;
+  text-align: center;
+  font-weight: 700;
+}
+.timetable td {
+  padding: 10px 12px;
+  text-align: center;
+  border: 1px solid var(--border);
+  vertical-align: middle;
+  font-weight: 500;
+}
+.period-cell {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.break-cell { background: #f8faff; color: var(--text-muted); font-style: italic; }
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+    <div class="logo-text">
+      <strong>EduPro ERP</strong>
+      <span>School Management</span>
+    </div>
+  </div>
+
+  <div class="portal-badge">
+    <i class="fas fa-user-circle" style="color:#64748b;font-size:14px"></i>
+    <select id="portalSelect" onchange="switchPortal(this.value)">
+      <option value="admin">Admin Portal</option>
+      <option value="teacher">Teacher Portal</option>
+      <option value="parent">Parent Portal</option>
+    </select>
+  </div>
+
+  <nav class="sidebar-nav" id="sidebarNav"></nav>
+
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="user-avatar" id="userInitials">SA</div>
+      <div class="user-info">
+        <strong id="userName">Dr. Sarah Ahmed</strong>
+        <span id="userRole">Administrator</span>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+      <span class="topbar-title" id="topbarTitle">Dashboard</span>
+      <div class="topbar-search">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search anything…">
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="date-chip"><i class="fas fa-calendar-alt" style="margin-right:5px"></i>June 1, 2026</span>
+      <div class="icon-btn" onclick="navigate('notifications')">
+        <i class="fas fa-bell"></i>
+        <span class="notif-dot"></span>
+      </div>
+      <div class="icon-btn"><i class="fas fa-cog"></i></div>
+    </div>
+  </header>
+
+  <!-- PAGE CONTENT -->
+  <div class="page-content" id="pageContent"></div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">Modal</h3>
+      <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════════════════
+   DATA
+════════════════════════════════════════ */
+const students = [
+  { id:'STU001', roll:'101', name:'Ali Hassan', class:'Grade 6-A', parent:'Mr. Hassan Ali', contact:'0300-1234567', status:'Active', gender:'M', dob:'2013-03-15', address:'House 12, Skardu City', email:'ali@gmail.com', attendance:92, avgGrade:'A' },
+  { id:'STU002', roll:'102', name:'Fatima Zahra', class:'Grade 6-A', parent:'Dr. Zahra Noor', contact:'0301-2345678', status:'Active', gender:'F', dob:'2013-07-22', address:'Street 5, Sadpara Road', email:'fatima@gmail.com', attendance:88, avgGrade:'A+' },
+  { id:'STU003', roll:'201', name:'Usman Tariq', class:'Grade 7-A', parent:'Mr. Tariq Mehmood', contact:'0302-3456789', status:'Active', gender:'M', dob:'2012-11-10', address:'Plot 7, Main Bazaar', email:'usman@gmail.com', attendance:76, avgGrade:'B' },
+  { id:'STU004', roll:'202', name:'Ayesha Malik', class:'Grade 7-A', parent:'Mrs. Malik Saba', contact:'0303-4567890', status:'Active', gender:'F', dob:'2012-05-18', address:'Lane 3, Kachura Road', email:'ayesha@gmail.com', attendance:95, avgGrade:'A+' },
+  { id:'STU005', roll:'301', name:'Bilal Akhtar', class:'Grade 8-A', parent:'Mr. Akhtar Hussain', contact:'0304-5678901', status:'Inactive', gender:'M', dob:'2011-09-05', address:'Sector B, Shigar Road', email:'bilal@gmail.com', attendance:65, avgGrade:'C' },
+];
+
+const teachers = [
+  { id:'EMP001', name:'Mr. Kamran Shah', subject:'Mathematics', classes:'Grade 6-A, 7-A', qualification:'M.Sc. Mathematics', salary:65000, status:'Active', join:'2018-04-01', email:'kamran@school.pk' },
+  { id:'EMP002', name:'Ms. Nadia Iqbal', subject:'English', classes:'Grade 6-A, 8-A', qualification:'M.A. English', salary:58000, status:'Active', join:'2019-08-15', email:'nadia@school.pk' },
+  { id:'EMP003', name:'Mr. Asif Raza', subject:'Science', classes:'Grade 7-A, 8-A', qualification:'M.Sc. Physics', salary:62000, status:'Active', join:'2017-03-20', email:'asif@school.pk' },
+  { id:'EMP004', name:'Ms. Sana Bashir', subject:'Urdu', classes:'Grade 6-A', qualification:'M.A. Urdu', salary:52000, status:'Active', join:'2020-01-10', email:'sana@school.pk' },
+  { id:'EMP005', name:'Mr. Zafar Abbas', subject:'Social Studies', classes:'Grade 8-A', qualification:'M.A. History', salary:55000, status:'Active', join:'2021-06-01', email:'zafar@school.pk' },
+];
+
+const classes = [
+  { name:'Grade 6-A', teacher:'Mr. Kamran Shah', students:28, room:'101', time:'8:00 AM - 2:00 PM' },
+  { name:'Grade 7-A', teacher:'Mr. Asif Raza', students:25, room:'102', time:'8:00 AM - 2:00 PM' },
+  { name:'Grade 8-A', teacher:'Ms. Nadia Iqbal', students:22, room:'103', time:'8:00 AM - 2:00 PM' },
+];
+
+const subjects = [
+  { name:'Mathematics', teacher:'Mr. Kamran Shah', classes:'Grade 6-A, 7-A', periods:5 },
+  { name:'English Language', teacher:'Ms. Nadia Iqbal', classes:'Grade 6-A, 8-A', periods:5 },
+  { name:'General Science', teacher:'Mr. Asif Raza', classes:'Grade 7-A, 8-A', periods:4 },
+];
+
+const assignments = [
+  { title:'Algebraic Expressions', subject:'Mathematics', class:'Grade 6-A', due:'2026-06-05', status:'Active', submitted:20, total:28 },
+  { title:'Essay Writing: My Country', subject:'English', class:'Grade 7-A', due:'2026-06-08', status:'Active', submitted:15, total:25 },
+  { title:'Photosynthesis Lab Report', subject:'Science', class:'Grade 8-A', due:'2026-06-03', status:'Overdue', submitted:22, total:22 },
+];
+
+const examResults = [
+  { name:'Ali Hassan', math:88, english:92, science:85, total:265, grade:'A', percent:'88.3%', pos:2 },
+  { name:'Fatima Zahra', math:95, english:97, science:93, total:285, grade:'A+', percent:'95.0%', pos:1 },
+  { name:'Usman Tariq', math:72, english:68, science:75, total:215, grade:'B', percent:'71.7%', pos:4 },
+  { name:'Ayesha Malik', math:91, english:89, science:94, total:274, grade:'A', percent:'91.3%', pos:3 },
+  { name:'Bilal Akhtar', math:58, english:62, science:55, total:175, grade:'C', percent:'58.3%', pos:5 },
+];
+
+const fees = [
+  { name:'Ali Hassan', class:'Grade 6-A', amount:'PKR 8,500', due:'2026-06-05', status:'Paid', paid:'2026-05-28' },
+  { name:'Fatima Zahra', class:'Grade 6-A', amount:'PKR 8,500', due:'2026-06-05', status:'Paid', paid:'2026-05-30' },
+  { name:'Usman Tariq', class:'Grade 7-A', amount:'PKR 9,000', due:'2026-06-05', status:'Pending', paid:'-' },
+  { name:'Ayesha Malik', class:'Grade 7-A', amount:'PKR 9,000', due:'2026-06-05', status:'Paid', paid:'2026-05-25' },
+  { name:'Bilal Akhtar', class:'Grade 8-A', amount:'PKR 9,500', due:'2026-06-05', status:'Overdue', paid:'-' },
+];
+
+const payroll = [
+  { id:'EMP001', name:'Mr. Kamran Shah', basic:65000, allowances:10000, deductions:2500, net:72500, status:'Paid' },
+  { id:'EMP002', name:'Ms. Nadia Iqbal', basic:58000, allowances:8500, deductions:2000, net:64500, status:'Paid' },
+  { id:'EMP003', name:'Mr. Asif Raza', basic:62000, allowances:9000, deductions:2200, net:68800, status:'Unpaid' },
+];
+
+/* ════════════════════════════════════════
+   PORTALS CONFIG
+════════════════════════════════════════ */
+const portals = {
+  admin: {
+    user: { name:'Dr. Sarah Ahmed', role:'Administrator', initials:'SA' },
+    nav: [
+      { section:'main', items:[
+        { id:'dashboard', icon:'fa-grid-2', label:'Dashboard' },
+        { id:'students', icon:'fa-users', label:'Students' },
+        { id:'teachers', icon:'fa-chalkboard-teacher', label:'Teachers' },
+        { id:'classes', icon:'fa-school', label:'Classes & Subjects' },
+        { id:'attendance', icon:'fa-calendar-check', label:'Attendance' },
+        { id:'assignments', icon:'fa-file-alt', label:'Assignments' },
+        { id:'exams', icon:'fa-clipboard-list', label:'Exams & Results' },
+        { id:'fees', icon:'fa-money-bill-wave', label:'Fee Management' },
+        { id:'payroll', icon:'fa-wallet', label:'Payroll' },
+        { id:'reports', icon:'fa-chart-bar', label:'Reports & Analytics' },
+      ]},
+      { section:'communication', items:[
+        { id:'notifications', icon:'fa-bell', label:'Notifications', badge:3 },
+        { id:'settings', icon:'fa-sliders', label:'Settings' },
+      ]}
+    ]
+  },
+  teacher: {
+    user: { name:'Mr. Kamran Shah', role:'Mathematics Teacher', initials:'KS' },
+    nav: [
+      { section:'portal', items:[
+        { id:'dashboard', icon:'fa-grid-2', label:'Dashboard' },
+        { id:'attendance', icon:'fa-calendar-check', label:'Mark Attendance' },
+        { id:'assignments', icon:'fa-file-alt', label:'Assignments' },
+        { id:'exams', icon:'fa-clipboard-list', label:'Exam Marks' },
+        { id:'classes', icon:'fa-school', label:'My Classes' },
+        { id:'notifications', icon:'fa-bell', label:'Notifications', badge:2 },
+      ]}
+    ]
+  },
+  parent: {
+    user: { name:'Mr. Hassan Ali', role:'Parent — Ali Hassan', initials:'HA' },
+    nav: [
+      { section:'portal', items:[
+        { id:'dashboard', icon:'fa-grid-2', label:'Home' },
+        { id:'attendance', icon:'fa-calendar-check', label:'Attendance' },
+        { id:'exams', icon:'fa-clipboard-list', label:'Results' },
+        { id:'assignments', icon:'fa-file-alt', label:'Homework' },
+        { id:'fees', icon:'fa-money-bill-wave', label:'Fee Status' },
+        { id:'notifications', icon:'fa-bell', label:'Announcements', badge:1 },
+      ]}
+    ]
+  }
+};
+
+let currentPortal = 'admin';
+let currentSection = 'dashboard';
+
+/* ════════════════════════════════════════
+   INIT
+════════════════════════════════════════ */
+function init() {
+  buildNav();
+  navigate('dashboard');
+}
+
+function buildNav() {
+  const nav = document.getElementById('sidebarNav');
+  const portal = portals[currentPortal];
+  document.getElementById('userInitials').textContent = portal.user.initials;
+  document.getElementById('userName').textContent = portal.user.name;
+  document.getElementById('userRole').textContent = portal.user.role;
+
+  nav.innerHTML = portal.nav.map(group => `
+    <div class="nav-section"><span class="nav-section-label">${group.section}</span></div>
+    ${group.items.map(item => `
+      <div class="nav-item${item.id===currentSection?' active':''}" onclick="navigate('${item.id}')" id="nav-${item.id}">
+        <i class="fas ${item.icon}"></i>
+        <span>${item.label}</span>
+        ${item.badge ? `<span class="nav-badge">${item.badge}</span>` : ''}
+      </div>
+    `).join('')}
+  `).join('');
+}
+
+function navigate(id) {
+  currentSection = id;
+  buildNav();
+  document.getElementById('topbarTitle').textContent =
+    id.charAt(0).toUpperCase() + id.slice(1).replace(/([A-Z])/g, ' $1');
+  const titles = { dashboard:'Dashboard', students:'Student Management', teachers:'Teacher Management',
+    classes:'Classes & Subjects', attendance:'Attendance Management', assignments:'Assignments',
+    exams:'Exams & Results', fees:'Fee Management', payroll:'Payroll & Salary', reports:'Reports & Analytics',
+    notifications:'Notifications', settings:'Settings' };
+  document.getElementById('topbarTitle').textContent = titles[id] || id;
+  renderSection(id);
+  closeSidebar();
+}
+
+function switchPortal(val) {
+  currentPortal = val;
+  navigate('dashboard');
+}
+
+function renderSection(id) {
+  const el = document.getElementById('pageContent');
+  const fns = { dashboard:renderDashboard, students:renderStudents, teachers:renderTeachers,
+    classes:renderClasses, attendance:renderAttendance, assignments:renderAssignments,
+    exams:renderExams, fees:renderFees, payroll:renderPayroll, reports:renderReports,
+    notifications:renderNotifications, settings:renderSettings };
+  el.innerHTML = '';
+  if(fns[id]) fns[id](el);
+}
+
+/* ════════════════════════════════════════
+   COLOR UTILS
+════════════════════════════════════════ */
+const avatarColors = ['#1a56db','#8b5cf6','#10b981','#f59e0b','#ef4444','#06b6d4','#ec4899'];
+function avatarColor(name) { let h = 0; for(let c of name) h += c.charCodeAt(0); return avatarColors[h % avatarColors.length]; }
+function initials(name) { return name.split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase(); }
+function fmtPKR(n) { return 'PKR ' + n.toLocaleString('en-PK'); }
+
+/* ════════════════════════════════════════
+   DASHBOARD
+════════════════════════════════════════ */
+function renderDashboard(el) {
+  const isParent = currentPortal === 'parent';
+  const isTeacher = currentPortal === 'teacher';
+
+  el.innerHTML = `
+  <div class="page-header">
+    <div class="page-header-left">
+      <h2>Welcome back, ${portals[currentPortal].user.name.split(' ')[0]} 👋</h2>
+      <p>Here's what's happening at Skardu Model Public School today.</p>
+    </div>
+    <div class="page-header-right">
+      <button class="btn btn-outline"><i class="fas fa-download"></i> Export</button>
+      <button class="btn btn-primary"><i class="fas fa-plus"></i> Quick Add</button>
+    </div>
+  </div>
+
+  ${isParent ? renderParentStats() : isTeacher ? renderTeacherStats() : renderAdminStats()}
+
+  <div class="grid-3-1" style="margin-top:0">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+          <h3 style="font-size:15px;font-weight:700">Recent Activities</h3>
+          <span style="font-size:12px;color:var(--primary);cursor:pointer;font-weight:600">View All</span>
+        </div>
+        <div class="activity-list">
+          ${[
+            {icon:'fa-check-circle',bg:'var(--success-light)',color:'var(--success)',title:'Attendance Submitted',sub:'Grade 6-A attendance marked by Mr. Kamran',time:'10 min ago'},
+            {icon:'fa-file-alt',bg:'var(--primary-light)',color:'var(--primary)',title:'Assignment Created',sub:'Algebraic Expressions — due June 5',time:'1 hr ago'},
+            {icon:'fa-money-bill-wave',bg:'var(--success-light)',color:'var(--success)',title:'Fee Payment Received',sub:'PKR 8,500 from Ali Hassan (STU001)',time:'2 hr ago'},
+            {icon:'fa-user-plus',bg:'var(--purple-light)',color:'var(--purple)',title:'New Student Enrolled',sub:'Zara Imtiaz enrolled in Grade 6-A',time:'Yesterday'},
+            {icon:'fa-bell',bg:'var(--accent-light)',color:'var(--accent)',title:'Exam Schedule Updated',sub:'Mid Term schedule published for all classes',time:'Yesterday'},
+          ].map(a=>`
+            <div class="activity-item">
+              <div class="activity-dot" style="background:${a.bg};color:${a.color}"><i class="fas ${a.icon}"></i></div>
+              <div class="activity-body"><strong>${a.title}</strong><span>${a.sub}</span></div>
+              <div class="activity-time">${a.time}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      ${!isParent ? `
+      <div class="card">
+        <h3 style="font-size:15px;font-weight:700;margin-bottom:16px">Attendance Overview</h3>
+        <div class="donut-chart">
+          <div class="donut">
+            <div class="donut-center"><strong>78%</strong><span>Present</span></div>
+          </div>
+          <div class="donut-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:var(--success)"></div><span>Present — 78%</span></div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--danger)"></div><span>Absent — 12%</span></div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--warning)"></div><span>Late — 10%</span></div>
+          </div>
+        </div>
+      </div>` : ''}
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="card">
+        <h3 style="font-size:15px;font-weight:700;margin-bottom:14px">Upcoming Events</h3>
+        <div class="event-list">
+          ${[
+            {day:'08',mon:'Jun',title:'Monthly Test',sub:'All Classes — 9:00 AM'},
+            {day:'15',mon:'Jun',title:'Parent-Teacher Meeting',sub:'All Parents Invited'},
+            {day:'22',mon:'Jun',title:'Sports Day',sub:'Annual Athletics Event'},
+            {day:'01',mon:'Jul',title:'Summer Vacation Starts',sub:'School Closed'},
+          ].map(e=>`
+            <div class="event-item">
+              <div class="event-date"><div class="day">${e.day}</div><div class="mon">${e.mon}</div></div>
+              <div class="event-body"><strong>${e.title}</strong><span>${e.sub}</span></div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:15px;font-weight:700;margin-bottom:14px">Announcements</h3>
+        <div class="announcement-list">
+          ${[
+            {title:'Summer Vacation Notice',sub:'School closed July 1 – Aug 14, 2026'},
+            {title:'Examination Schedule',sub:'Mid Terms begin June 15, 2026'},
+            {title:'Staff Meeting Reminder',sub:'Friday, June 5 at 2:30 PM — all staff'},
+          ].map(a=>`
+            <div class="announcement-item">
+              <i class="fas fa-bullhorn"></i>
+              <div><strong>${a.title}</strong><span>${a.sub}</span></div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderAdminStats() {
+  return `<div class="stats-grid">
+    ${[
+      {icon:'fa-users',bg:'#e8f0fe',color:'#1a56db',label:'Total Students',value:'75',trend:'↑ 5 this month',up:true},
+      {icon:'fa-chalkboard-teacher',bg:'#ede9fe',color:'#8b5cf6',label:'Total Teachers',value:'12',trend:'1 new hire',up:true},
+      {icon:'fa-school',bg:'#d1fae5',color:'#10b981',label:'Total Classes',value:'9',trend:'3 grades active',up:true},
+      {icon:'fa-calendar-check',bg:'#fef3c7',color:'#f59e0b',label:'Attendance Today',value:'78%',trend:'↓ 4% vs last week',up:false},
+      {icon:'fa-money-bill-wave',bg:'#e8f0fe',color:'#1a56db',label:'Monthly Revenue',value:'PKR 3.5M',trend:'↑ 12% vs last',up:true},
+      {icon:'fa-hourglass-half',bg:'#fee2e2',color:'#ef4444',label:'Pending Fees',value:'PKR 450K',trend:'8 students pending',up:false},
+      {icon:'fa-wallet',bg:'#ede9fe',color:'#8b5cf6',label:'Salary Expense',value:'PKR 2.9M',trend:'Monthly payroll',up:false},
+      {icon:'fa-file-invoice',bg:'#d1fae5',color:'#10b981',label:'Upcoming Exams',value:'3',trend:'Next: June 8',up:true},
+    ].map(s=>`
+      <div class="stat-card">
+        <div class="stat-icon" style="background:${s.bg};color:${s.color}"><i class="fas ${s.icon}"></i></div>
+        <div class="stat-body">
+          <div class="stat-label">${s.label}</div>
+          <div class="stat-value">${s.value}</div>
+          <div class="stat-trend ${s.up?'trend-up':'trend-down'}">${s.trend}</div>
+        </div>
+      </div>
+    `).join('')}
+  </div>`;
+}
+
+function renderTeacherStats() {
+  return `<div class="stats-grid">
+    ${[
+      {icon:'fa-users',bg:'#e8f0fe',color:'#1a56db',label:'My Students',value:'53',trend:'Across 2 classes',up:true},
+      {icon:'fa-calendar-check',bg:'#d1fae5',color:'#10b981',label:"Today's Attendance",value:'91%',trend:'48/53 present',up:true},
+      {icon:'fa-file-alt',bg:'#fef3c7',color:'#f59e0b',label:'Active Assignments',value:'2',trend:'1 due this week',up:false},
+      {icon:'fa-wallet',bg:'#ede9fe',color:'#8b5cf6',label:'Net Salary',value:'PKR 72.5K',trend:'Paid for May',up:true},
+    ].map(s=>`
+      <div class="stat-card">
+        <div class="stat-icon" style="background:${s.bg};color:${s.color}"><i class="fas ${s.icon}"></i></div>
+        <div class="stat-body"><div class="stat-label">${s.label}</div><div class="stat-value">${s.value}</div><div class="stat-trend ${s.up?'trend-up':'trend-down'}">${s.trend}</div></div>
+      </div>
+    `).join('')}
+  </div>`;
+}
+
+function renderParentStats() {
+  return `<div class="stats-grid">
+    ${[
+      {icon:'fa-calendar-check',bg:'#d1fae5',color:'#10b981',label:"Ali's Attendance",value:'92%',trend:'22/24 days present',up:true},
+      {icon:'fa-star',bg:'#fef3c7',color:'#f59e0b',label:'Latest Grade',value:'A',trend:'88.3% overall',up:true},
+      {icon:'fa-money-bill-wave',bg:'#e8f0fe',color:'#1a56db',label:'Fee Status',value:'Paid',trend:'Next due: July 5',up:true},
+      {icon:'fa-file-alt',bg:'#ede9fe',color:'#8b5cf6',label:'Homework Due',value:'2',trend:'Due this week',up:false},
+    ].map(s=>`
+      <div class="stat-card">
+        <div class="stat-icon" style="background:${s.bg};color:${s.color}"><i class="fas ${s.icon}"></i></div>
+        <div class="stat-body"><div class="stat-label">${s.label}</div><div class="stat-value">${s.value}</div><div class="stat-trend ${s.up?'trend-up':'trend-down'}">${s.trend}</div></div>
+      </div>
+    `).join('')}
+  </div>`;
+}
+
+/* ════════════════════════════════════════
+   STUDENTS
+════════════════════════════════════════ */
+function renderStudents(el) {
+  el.innerHTML = `
+  <div class="page-header">
+    <div class="page-header-left"><h2>Student Management</h2><p>${students.length} students enrolled</p></div>
+    <div class="page-header-right"><button class="btn btn-primary" onclick="showAddStudent()"><i class="fas fa-plus"></i> Add Student</button></div>
+  </div>
+  <div class="card">
+    <div class="search-filter">
+      <div class="search-input"><i class="fas fa-search"></i><input type="text" placeholder="Search by name, roll number…"></div>
+      <select class="form-control" style="width:auto;min-width:140px"><option>All Classes</option><option>Grade 6-A</option><option>Grade 7-A</option><option>Grade 8-A</option></select>
+      <select class="form-control" style="width:auto;min-width:120px"><option>All Status</option><option>Active</option><option>Inactive</option></select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Roll No</th><th>Student Name</th><th>Class</th><th>Parent Name</th><th>Contact</th><th>Attendance</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${students.map(s=>`
+            <tr>
+              <td><span style="font-weight:700;color:var(--primary)">${s.roll}</span></td>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px">
+                  <div class="avatar" style="background:${avatarColor(s.name)}">${initials(s.name)}</div>
+                  <div><div style="font-weight:600">${s.name}</div><div style="font-size:12px;color:var(--text-muted)">${s.id}</div></div>
+                </div>
+              </td>
+              <td><span class="badge badge-primary">${s.class}</span></td>
+              <td>${s.parent}</td>
+              <td style="font-size:12.5px">${s.contact}</td>
+              <td>
+                <div style="min-width:90px">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span style="font-weight:600">${s.attendance}%</span></div>
+                  <div class="progress-bar"><div class="progress-fill" style="width:${s.attendance}%;background:${s.attendance>=85?'var(--success)':s.attendance>=70?'var(--warning)':'var(--danger)'}"></div></div>
+                </div>
+              </td>
+              <td><span class="badge ${s.status==='Active'?'badge-success':'badge-gray'}">${s.status}</span></td>
+              <td>
+                <div class="table-actions">
+                  <button class="action-btn view" onclick="showStudentProfile('${s.id}')" title="View Profile"><i class="fas fa-eye"></i></button>
+                  <button class="action-btn edit" title="Edit"><i class="fas fa-pen"></i></button>
+                  <button class="action-btn del" title="Delete"><i class="fas fa-trash"></i></button>
+                </div>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function showStudentProfile(id) {
+  const s = students.find(x=>x.id===id);
+  openModal(`Student Profile — ${s.name}`, `
+    <div class="profile-header">
+      <div class="profile-avatar">${initials(s.name)}</div>
+      <div>
+        <div class="profile-name">${s.name}</div>
+        <div class="profile-sub">${s.class} &bull; Roll #${s.roll}</div>
+        <div style="margin-top:8px"><span class="badge badge-success">${s.status}</span></div>
+      </div>
+    </div>
+    <h4 style="font-size:14px;font-weight:700;margin-bottom:12px;color:var(--text-muted)">PERSONAL INFORMATION</h4>
+    <div class="info-grid">
+      <div class="info-item"><label>Student ID</label><span>${s.id}</span></div>
+      <div class="info-item"><label>Date of Birth</label><span>${s.dob}</span></div>
+      <div class="info-item"><label>Gender</label><span>${s.gender==='M'?'Male':'Female'}</span></div>
+      <div class="info-item"><label>Parent/Guardian</label><span>${s.parent}</span></div>
+      <div class="info-item"><label>Contact</label><span>${s.contact}</span></div>
+      <div class="info-item"><label>Email</label><span>${s.email}</span></div>
+      <div class="info-item" style="grid-column:1/-1"><label>Address</label><span>${s.address}</span></div>
+    </div>
+    <div class="summary-row">
+      <div class="summary-box"><div class="val">${s.attendance}%</div><div class="lbl">Attendance</div></div>
+      <div class="summary-box"><div class="val">${s.avgGrade}</div><div class="lbl">Avg Grade</div></div>
+      <div class="summary-box"><div class="val">#${examResults.find(x=>x.name===s.name)?.pos||'N/A'}</div><div class="lbl">Class Rank</div></div>
+    </div>
+  `);
+}
+
+function showAddStudent() {
+  openModal('Add New Student', `
+    <div class="form-row"><div class="form-group"><label>First Name</label><input class="form-control" placeholder="e.g. Ahmed"></div><div class="form-group"><label>Last Name</label><input class="form-control" placeholder="e.g. Ali"></div></div>
+    <div class="form-row"><div class="form-group"><label>Class</label><select class="form-control"><option>Grade 6-A</option><option>Grade 7-A</option><option>Grade 8-A</option></select></div><div class="form-group"><label>Roll Number</label><input class="form-control" placeholder="e.g. 302"></div></div>
+    <div class="form-row"><div class="form-group"><label>Date of Birth</label><input class="form-control" type="date"></div><div class="form-group"><label>Gender</label><select class="form-control"><option>Male</option><option>Female</option></select></div></div>
+    <div class="form-row"><div class="form-group"><label>Parent/Guardian Name</label><input class="form-control" placeholder="e.g. Mr. Ali Khan"></div><div class="form-group"><label>Contact Number</label><input class="form-control" placeholder="0300-0000000"></div></div>
+    <div class="form-group"><label>Address</label><input class="form-control" placeholder="Full address"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px">
+      <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="closeModal()"><i class="fas fa-plus"></i> Add Student</button>
+    </div>
+  `);
+}
+
+/* ════════════════════════════════════════
+   TEACHERS
+════════════════════════════════════════ */
+function renderTeachers(el) {
+  el.innerHTML = `
+  <div class="page-header">
+    <div class="page-header-left"><h2>Teacher Management</h2><p>${teachers.length} staff members</p></div>
+    <div class="page-header-right"><button class="btn btn-primary" onclick="showAddTeacher()"><i class="fas fa-plus"></i> Add Teacher</button></div>
+  </div>
+  <div class="card">
+    <div class="search-filter">
+      <div class="search-input"><i class="fas fa-search"></i><input type="text" placeholder="Search by name or subject…"></div>
+      <select class="form-control" style="width:auto;min-width:120px"><option>All Status</option><option>Active</option></select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Emp ID</th><th>Teacher Name</th><th>Subject</th><th>Assigned Classes</th><th>Qualification</th><th>Salary (PKR)</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${teachers.map(t=>`
+            <tr>
+              <td><span style="font-weight:700;color:var(--purple)">${t.id}</span></td>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px">
+                  <div class="avatar" style="background:${avatarColor(t.name)}">${initials(t.name)}</div>
+                  <div><div style="font-weight:600">${t.name}</div><div style="font-size:12px;color:var(--text-muted)">${t.email}</div></div>
+                </div>
+              </td>
+              <td><span class="badge badge-purple">${t.subject}</span></td>
+              <td style="font-size:12.5px">${t.classes}</td>
+              <td style="font-size:12.5px">${t.qualification}</td>
+              <td style="font-weight:700">${fmtPKR(t.salary)}</td>
+              <td><span class="badge badge-success">${t.status}</span></td>
+              <td>
+                <div class="table-actions">
+                  <button class="action-btn view" onclick="showTeacherProfile('${t.id}')" title="View"><i class="fas fa-eye"></i></button>
+                  <button class="action-btn edit" title="Edit"><i class="fas fa-pen"></i></button>
+                  <button class="action-btn del" title="Delete"><i class="fas fa-trash"></i></button>
+                </div>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function showTeacherProfile(id) {
+  const t = teachers.find(x=>x.id===id);
+  openModal(`Teacher Profile — ${t.name}`, `
+    <div class="profile-header" style="background:linear-gradient(135deg,#5b21b6,#8b5cf6)">
+      <div class="profile-avatar">${initials(t.name)}</div>
+      <div>
+        <div class="profile-name">${t.name}</div>
+        <div class="profile-sub">${t.subject} Teacher</div>
+        <div style="margin-top:8px"><span class="badge badge-success">${t.status}</span></div>
+      </div>
+    </div>
+    <div class="info-grid">
+      <div class="info-item"><label>Employee ID</label><span>${t.id}</span></div>
+      <div class="info-item"><label>Qualification</label><span>${t.qualification}</span></div>
+      <div class="info-item"><label>Subject</label><span>${t.subject}</span></div>
+      <div class="info-item"><label>Join Date</label><span>${t.join}</span></div>
+      <div class="info-item"><label>Email</label><span>${t.email}</span></div>
+      <div class="info-item"><label>Monthly Salary</label><span style="font-weight:700;color:var(--primary)">${fmtPKR(t.salary)}</span></div>
+      <div class="info-item" style="grid-column:1/-1"><label>Assigned Classes</label><span>${t.classes}</span></div>
+    </div>
+    <div class="summary-row">
+      <div class="summary-box"><div class="val">96%</div><div class="lbl">Attendance</div></div>
+      <div class="summary-box"><div class="val">4.8</div><div class="lbl">Rating</div></div>
+      <div class="summary-box"><div class="val">6 yrs</div><div class="lbl">Experience</div></div>
+    </div>
+  `);
+}
+
+function showAddTeacher() {
+  openModal('Add New Teacher', `
+    <div class="form-row"><div class="form-group"><label>Full Name</label><input class="form-control" placeholder="e.g. Mr. Ahmed Khan"></div><div class="form-group"><label>Employee ID</label><input class="form-control" placeholder="e.g. EMP006"></div></div>
+    <div class="form-row"><div class="form-group"><label>Subject</label><input class="form-control" placeholder="e.g. Mathematics"></div><div class="form-group"><label>Qualification</label><input class="form-control" placeholder="e.g. M.Sc."></div></div>
+    <div class="form-row"><div class="form-group"><label>Monthly Salary (PKR)</label><input class="form-control" type="number" placeholder="60000"></div><div class="form-group"><label>Join Date</label><input class="form-control" type="date"></div></div>
+    <div class="form-group"><label>Email</label><input class="form-control" type="email" placeholder="teacher@school.pk"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px">
+      <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="closeModal()"><i class="fas fa-plus"></i> Add Teacher</button>
+    </div>
+  `);
+}
+
+/* ════════════════════════════════════════
+   CLASSES & SUBJECTS
+════════════════════════════════════════ */
+function renderClasses(el) {
+  const colors = ['#1a56db','#8b5cf6','#10b981'];
+  el.innerHTML = `
+  <div class="page-header">
+    <div class="page-header-left"><h2>Classes & Subjects</h2><p>Manage class allocation and subject assignment</p></div>
+    <div class="page-header-right"><button class="btn btn-primary"><i class="fas fa-plus"></i> New Class</button></div>
+  </div>
+
+  <h3 style="font-size:16px;font-weight:700;margin-bottom:14px">Active Classes</h3>
+  <div class="grid-3" style="margin-bottom:24px">
+    ${classes.map((c,i)=>`
+      <div class="class-card">
+        <div class="class-card-header">
+          <div class="class-icon" style="background:${colors[i]}"><i class="fas fa-school"></i></div>
+          <div>
+            <div style="font-size:16px;font-weight:800">${c.name}</div>
+            <div style="font-size:12px;color:var(--text-muted)">${c.time}</div>
+          </div>
+        </div>
+        <div class="class-card-body">
+          <div class="class-meta">
+            <span><i class="fas fa-user-tie"></i>${c.teacher}</span>
+            <span><i class="fas fa-users"></i>${c.students} Students</span>
+            <span><i class="fas fa-door-open"></i>Room ${c.room}</span>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="btn btn-outline btn-sm" style="flex:1"><i class="fas fa-eye"></i> View</button>
+            <button class="btn btn-primary btn-sm" style="flex:1"><i class="fas fa-pen"></i> Edit</button>
+          </div>
+        </div>
+      </div>
+    `).join('')}
+  </div>
+
+  <h3 style="font-size:16px;font-weight:700;margin-bottom:14px">Subjects</h3>
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Subject</th><th>Assigned Teacher</th><th>Classes</th><th>Periods/Week</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${subjects.map(s=>`
+            <tr>
+              <td><span style="font-weight:700">${s.name}</span></td>
+              <td>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <div class="avatar" style="background:${avatarColor(s.teacher)};width:28px;height:28px;font-size:11px">${initials(s.teacher)}</div>
+                  ${s.teacher}
+                </div>
+              </td>
+              <td style="font-size:12.5px">${s.classes}</td>
+              <td><span class="badge badge-primary">${s.periods} periods</span></td>
+              <td><div class="table-actions">
+                <button class="action-btn view" title="View"><i class="fas fa-eye"></i></button>
+                <button class="action-btn edit" title="Edit"><i class="fas fa-pen"></i></button>
+              </div></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3 style="font-size:16px;font-weight:700;margin:24px 0 14px">Class Timetable — Grade 6-A</h3>
+  <div class="card"><div class="table-wrap">
+    <table class="timetable">
+      <thead><tr><th>Period</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th></tr></thead>
+      <tbody>
+        <tr><td style="font-weight:700">1 — 8:00</td><td><div class="period-cell">Mathematics<br><small>Mr. Kamran</small></div></td><td><div class="period-cell">English<br><small>Ms. Nadia</small></div></td><td><div class="period-cell">Mathematics<br><small>Mr. Kamran</small></div></td><td><div class="period-cell">Science<br><small>Mr. Asif</small></div></td><td><div class="period-cell">English<br><small>Ms. Nadia</small></div></td></tr>
+        <tr><td style="font-weight:700">2 — 9:00</td><td><div class="period-cell">English<br><small>Ms. Nadia</small></div></td><td><div class="period-cell">Science<br><small>Mr. Asif</small></div></td><td><div class="period-cell">Urdu<br><small>Ms. Sana</small></div></td><td><div class="period-cell">Mathematics<br><small>Mr. Kamran</small></div></td><td><div class="period-cell">Urdu<br><small>Ms. Sana</small></div></td></tr>
+        <tr><td style="font-weight:700">Break</td><td colspan="5"><div class="break-cell" style="text-align:center;padding:8px">— Recess 10:00–10:30 AM —</div></td></tr>
+        <tr><td style="font-weight:700">3 — 10:30</td><td><div class="period-cell">Science<br><small>Mr. Asif</small></div></td><td><div class="period-cell">Mathematics<br><small>Mr. Kamran</small></div></td><td><div class="period-cell">English<br><small>Ms. Nadia</small></div></td><td><div class="period-cell">Urdu<br><small>Ms. Sana</small></div></td><td><div class="period-cell">Mathematics<br><small>Mr. Kamran</small></div></td></tr>
+      </tbody>
+    </table>
+  </div></div>`;
+}
+
+/* ════════════════════════════════════════
+   ATTENDANCE
+════════════════════════════════════════ */
+function renderAttendance(el) {
+  el.innerHTML = `
+  <div class="page-header">
+    <div class="page-header-left"><h2>Attendance Management</h2><p>Mark and track student & teacher attendance</p></div>
+    <div class="page-header-right">
+      <select class="form-control" style="width:auto;min-width:140px"><option>Grade 6-A</option><option>Grade 7-A</option><option>Grade 8-A</option></select>
+      <button class="btn btn-primary"><i class="fas fa-save"></i> Submit</button>
+    </div>
+  </div>
+
+  <div class="grid-3" style="margin-bottom:20px">
+    ${[
+      {label:'Present Today',value:'61',icon:'fa-user-check',bg:'var(--success-light)',color:'var(--success)'},
+      {label:'Absent Today',value:'9',icon:'fa-user-times',bg:'var(--danger-light)',color:'var(--danger)'},
+      {label:'Attendance Rate',value:'87%',icon:'fa-chart-pie',bg:'var(--primary-light)',color:'var(--primary)'},
+    ].map(s=>`
+      <div class="stat-card">
+        <div class="stat-icon" style="background:${s.bg};color:${s.color}"><i class="fas ${s.icon}"></i></div>
+        <div class="stat-body"><div class="stat-label">${s.label}</div><div class="stat-value">${s.value}</div></div>
+      </div>
+    `).join('')}
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3 style="font-size:15px;font-weight:700;margin-bottom:14px">Student Attendance — Grade 6-A — June 1</h3>
+      <div class="att-grid">
+        ${students.filter(s=>s.class==='Grade 6-A').concat(students.filter(s=>s.class!=='Grade 6-A').slice(0,3)).map(s=>`
+          <div class="att-row">
+            <div class="avatar" style="background:${avatarColor(s.name)};width:30px;height:30px;font-size:11px">${initials(s.name)}</div>
+            <span class="att-name">${s.name}</span>
+            <div class="att-options">
+              <button class="att-btn present selected" onclick="toggleAtt(this,'present')">Present</button>
+              <button class="att-btn absent" onclick="toggleAtt(this,'absent')">Absent</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div>
+      <div class="card" style="margin-bottom:16px">
+        <h3 style="font-size:15px;font-weight:700;margin-bottom:14px">Teacher Attendance Today</h3>
+        ${teachers.map((t,i)=>`
+          <div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f3f4f6">
+            <div class="avatar" style="background:${avatarColor(t.name)};width:30px;height:30px;font-size:11px">${initials(t.name)}</div>
+            <span style="flex:1;font-size:13.5px;font-weight:500">${t.name}</span>
+            <span class="badge ${i===2?'badge-danger':'badge-success'}">${i===2?'Absent':'Present'}</span>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:15px;font-weight:700;margin-bottom:14px">Monthly Summary — May 2026</h3>
+        ${[
+          {label:'Grade 6-A',pct:90,color:'var(--success)'},
+          {label:'Grade 7-A',pct:76,color:'var(--warning)'},
+          {label:'Grade 8-A',pct:83,color:'var(--primary)'},
+        ].map(r=>`
+          <div style="margin-bottom:12px">
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:4px"><span>${r.label}</span><span>${r.pct}%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:${r.pct}%;background:${r.color}"></div></div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function toggleAtt(btn, type) {
+  const row = btn.closest('.att-options');
+  row.querySelectorAll('.att-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+/* ════════════════════════════════════════
+   ASSIGNMENTS
+════════════════════════════════════════ */
+function renderAssignments(el) {
+  el.innerHTML = `
+  <div class="page-header">
+    <div class="page-header-left"><h2>Assignment Management</h2><p>Track homework and class assignments</p></div>
+    <div class="page-header-right"><button class="btn btn-primary" onclick="showCreateAssignment()"><i class="fas fa-plus"></i> Create Assignment</button></div>
+  </div>
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Assignment Title</th><th>Subject</th><th>Class</th><th>Due Date</th><th>Submissions</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${assignments.map(a=>`
+            <tr>
+              <td><span style="font-weight:600">${a.title}</span></td>
+              <td><span class="badge badge-purple">${a.subject}</span></td>
+              <td><span class="badge badge-primary">${a.class}</span></td>
+              <td style="font-size:13px">${a.due}</td>
+              <td>
+                <div style="font-size:12.5px;font-weight:600">${a.submitted}/${a.total}</div>
+                <div class="progress-bar" style="margin-top:3px;min-width:80px"><div class="progress-fill" style="width:${Math.round(a.submitted/a.total*100)}%;background:var(--primary)"></div></div>
+              </td>
+              <td><span class="badge ${a.status==='Active'?'badge-success':'badge-danger'}">${a.status}</span></td>
+              <td><div class="table-actions">
+                <button class="action-btn view" title="View"><i class="fas fa-eye"></i></button>
+                <button class="action-btn edit" title="Edit"><i class="fas fa-pen"></i></button>
+              </div></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function showCreateAssignment() {
+  openModal('Create New Assignment', `
+    <div class="form-group"><label>Assignment Title</label><input class="form-control" placeholder="e.g. Chapter 3 Exercise"></div>
+    <div class="form-row">
+      <div class="form-group"><label>Subject</label><select class="form-control"><option>Mathematics</option><option>English</option><option>Science</option></select></div>
+      <div class="form-group"><label>Class</label><select class="form-control"><option>Grade 6-A</option><option>Grade 7-A</option><option>Grade 8-A</option></select></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Assigned Date</label><input class="form-control" type="date"></div>
+      <div class="form-group"><label>Due Date</label><input class="form-control" type="date"></div>
+    </div>
+    <div class="form-group"><label>Instructions</label><textarea class="form-control" rows="3" placeholder="Assignment instructions…"></textarea></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px">
+      <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="closeModal()"><i class="fas fa-paper-plane"></i> Assign</button>
+    </div>
+  `);
+}
+
+/* ════════════════════════════════════════
+   EXAMS & RESULTS
+════════════════════════════════════════ */
+function renderExams(el) {
+  el.innerHTML = `
+  <div class="page-header">
+    <div class="page-header-left"><h2>Exams & Results</h2><p>Manage exam schedule and student results</p></div>
+    <div class="page-header-right"><button class="btn btn-primary"><i class="fas fa-plus"></i> Add Exam</button></div>
+  </div>
+
+  <div class="grid-3" style="margin-bottom:20px">
+    ${[
+      {title:'Monthly Test',date:'June 8, 2026',status:'Upcoming',bg:'var(--primary-light)',color:'var(--primary)'},
+      {title:'Mid Term Exam',date:'June 15–20, 2026',status:'Scheduled',bg:'var(--warning-light)',color:'var(--warning)'},
+      {title:'Final Term',date:'Aug 25–31, 2026',status:'Planned',bg:'var(--success-light)',color:'var(--success)'},
+    ].map(e=>`
+      <div class="card" style="border-left:4px solid ${e.color}">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between">
+          <div>
+            <div style="font-size:16px;font-weight:800">${e.title}</div>
+            <div style="font-size:13px;color:var(--text-muted);margin-top:4px"><i class="fas fa-calendar" style="margin-right:5px"></i>${e.date}</div>
+          </div>
+          <span class="badge badge-primary" style="background:${e.bg};color:${e.color}">${e.status}</span>
+        </div>
+        <button class="btn btn-outline btn-sm" style="margin-top:12px;width:100%">View Details</button>
+      </div>
+    `).join('')}
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3 style="font-size:15px;font-weight:700;margin-bottom:14px">Result Sheet — Monthly Test</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Student</th><th>Math</th><th>English</th><th>Science</th><th>Total</th><th>Grade</th></tr></thead>
+          <tbody>
+            ${examResults.map(r=>`
+              <tr>
+                <td style="font-weight:600">${r.name}</td>
+                <td>${r.math}</td>
+                <td>${r.english}</td>
+                <td>${r.science}</td>
+                <td style="font-weight:700">${r.total}/300</td>
+                <td><span class="badge ${r.grade==='A+'?'badge-success':r.grade==='A'?'badge-primary':r.grade==='B'?'badge-warning':'badge-danger'}">${r.grade}</span></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:15px;font-weight:700;margin-bottom:14px">Class Ranking</h3>
+      ${[...examResults].sort((a,b)=>a.pos-b.pos).map((r,i)=>`
+        <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f3f4f6">
+          <div style="width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;background:${i===0?'#ffd700':i===1?'#c0c0c0':i===2?'#cd7f32':'var(--bg)'};color:${i<3?'white':'var(--text-muted)'}">${r.pos}</div>
+          <div class="avatar" style="background:${avatarColor(r.name)};width:30px;height:30px;font-size:11px">${initials(r.name)}</div>
+          <div style="flex:1"><div style="font-weight:600;font-size:13.5px">${r.name}</div></div>
+          <div style="text-align:right"><div style="font-weight:800;color:var(--primary)">${r.percent}</div><div style="font-size:11.5px;color:var(--text-muted)">${r.total}/300</div></div>
+        </div>
+      `).join('')}
+    </div>
+  </div>`;
+}
+
+/* ════════════════════════════════════════
+   FEES
+════════════════════════════════════════ */
+function renderFees(el) {
+  el.innerHTML = `
+  <div class="page-header">
+    <div class="page-header-left"><h2>Fee Management</h2><p>Track and manage student fee collection</p></div>
+    <div class="page-header-right">
+      <button class="btn btn-outline"><i class="fas fa-file-export"></i> Export</button>
+      <button class="btn btn-primary"><i class="fas fa-plus"></i> Record Payment</button>
+    </div>
+  </div>
+
+  <div class="stats-grid" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">
+    ${[
+      {label:'Total Revenue',value:'PKR 3,500,000',icon:'fa-chart-line',bg:'var(--primary-light)',color:'var(--primary)'},
+      {label:'Collected (Jun)',value:'PKR 3,050,000',icon:'fa-check-circle',bg:'var(--success-light)',color:'var(--success)'},
+      {label:'Pending',value:'PKR 450,000',icon:'fa-clock',bg:'var(--warning-light)',color:'var(--warning)'},
+      {label:'Overdue',value:'PKR 85,500',icon:'fa-exclamation-circle',bg:'var(--danger-light)',color:'var(--danger)'},
+    ].map(s=>`
+      <div class="stat-card">
+        <div class="stat-icon" style="background:${s.bg};color:${s.color}"><i class="fas ${s.icon}"></i></div>
+        <div class="stat-body"><div class="stat-label">${s.label}</div><div class="stat-value" style="font-size:16px">${s.value}</div></div>
+      </div>
+    `).join('')}
+  </div>
+
+  <div class="card">
+    <div class="search-filter">
+      <div class="search-input"><i class="fas fa-search"></i><input type="text" placeholder="Search student…"></div>
+      <select class="form-control" style="width:auto;min-width:130px"><option>All Status</option><option>Paid</option><option>Pending</option><option>Overdue</option></select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Student Name</th><th>Class</th><th>Fee Amount</th><th>Due Date</th><th>Paid On</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${fees.map(f=>`
+            <tr>
+              <td style="font-weight:600">${f.name}</td>
+              <td><span class="badge badge-primary">${f.class}</span></td>
+              <td style="font-weight:700">${f.amount}</td>
+              <td style="font-size:13px">${f.due}</td>
+              <td style="font-size:13px">${f.paid}</td>
+              <td><span class="badge ${f.status==='Paid'?'badge-success':f.status==='Pending'?'badge-warning':'badge-danger'}">${f.status}</span></td>
+              <td><div class="table-actions">
+                <button class="action-btn view" title="Receipt"><i class="fas fa-receipt"></i></button>
+                ${f.status!=='Paid'?`<button class="btn btn-sm btn-success" onclick="closeModal()" title="Mark Paid"><i class="fas fa-check"></i> Pay</button>`:''}
+              </div></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+/* ════════════════════════════════════════
+   PAYROLL
+════════════════════════════════════════ */
+function renderPayroll(el) {
+  el.innerHTML = `
+  <div class="page-header">
+    <div class="page-header-left"><h2>Payroll & Salary</h2><p>Manage teacher salaries and payroll processing</p></div>
+    <div class="page-header-right">
+      <button class="btn btn-outline"><i class="fas fa-file-export"></i> Export</button>
+      <button class="btn btn-primary"><i class="fas fa-play"></i> Process Payroll</button>
+    </div>
+  </div>
+
+  <div class="stats-grid" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin-bottom:20px">
+    ${[
+      {label:'Total Salary Budget',value:'PKR 2,925,000',icon:'fa-wallet',bg:'var(--primary-light)',color:'var(--primary)'},
+      {label:'Paid This Month',value:'PKR 1,370,000',icon:'fa-check-circle',bg:'var(--success-light)',color:'var(--success)'},
+      {label:'Pending Salaries',value:'PKR 68,800',icon:'fa-clock',bg:'var(--warning-light)',color:'var(--warning)'},
+      {label:'Total Staff',value:'5',icon:'fa-users',bg:'var(--purple-light)',color:'var(--purple)'},
+    ].map(s=>`
+      <div class="stat-card">
+        <div class="stat-icon" style="background:${s.bg};color:${s.color}"><i class="fas ${s.icon}"></i></div>
+        <div class="stat-body"><div class="stat-label">${s.label}</div><div class="stat-value" style="font-size:16px">${s.value}</div></div>
+      </div>
+    `).join('')}
+  </div>
+
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Emp ID</th><th>Teacher Name</th><th>Basic Salary</th><th>Allowances</th><th>Deductions</th><th>Net Salary</th><th>Status</th><th>Slip</th></tr></thead>
+        <tbody>
+          ${payroll.map(p=>`
+            <tr>
+              <td><span style="font-weight:700;color:var(--purple)">${p.id}</span></td>
+              <td>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <div class="avatar" style="background:${avatarColor(p.name)};width:30px;height:30px;font-size:11px">${initials(p.name)}</div>
+                  <span style="font-weight:600">${p.name}</span>
+                </div>
+              </td>
+              <td>${fmtPKR(p.basic)}</td>
+              <td style="color:var(--success)">+${fmtPKR(p.allowances)}</td>
+              <td style="color:var(--danger)">-${fmtPKR(p.deductions)}</td>
+              <td style="font-weight:800;color:var(--primary)">${fmtPKR(p.net)}</td>
+              <td><span class="badge ${p.status==='Paid'?'badge-success':'badge-warning'}">${p.status}</span></td>
+              <td><button class="btn btn-outline btn-sm" onclick="showSalarySlip('${p.id}')"><i class="fas fa-file-invoice"></i> Slip</button></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+function showSalarySlip(id) {
+  const p = payroll.find(x=>x.id===id);
+  openModal('Salary Slip', `
+    <div class="slip-header">
+      <h3>Skardu Model Public School</h3>
+      <p>Salary Slip — June 2026</p>
+    </div>
+    <div class="info-grid" style="margin-bottom:16px">
+      <div class="info-item"><label>Employee ID</label><span>${p.id}</span></div>
+      <div class="info-item"><label>Name</label><span>${p.name}</span></div>
+      <div class="info-item"><label>Month</label><span>June 2026</span></div>
+      <div class="info-item"><label>Payment Date</label><span>${p.status==='Paid'?'June 1, 2026':'Pending'}</span></div>
+    </div>
+    <h4 style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--text-muted)">EARNINGS</h4>
+    <div class="slip-row"><span>Basic Salary</span><span style="font-weight:600">${fmtPKR(p.basic)}</span></div>
+    <div class="slip-row"><span>House Rent Allowance</span><span style="font-weight:600;color:var(--success)">+${fmtPKR(Math.round(p.allowances*.6))}</span></div>
+    <div class="slip-row"><span>Medical Allowance</span><span style="font-weight:600;color:var(--success)">+${fmtPKR(Math.round(p.allowances*.4))}</span></div>
+    <h4 style="font-size:13px;font-weight:700;margin:14px 0 10px;color:var(--text-muted)">DEDUCTIONS</h4>
+    <div class="slip-row"><span>Income Tax</span><span style="font-weight:600;color:var(--danger)">-${fmtPKR(Math.round(p.deductions*.7))}</span></div>
+    <div class="slip-row"><span>Provident Fund</span><span style="font-weight:600;color:var(--danger)">-${fmtPKR(Math.round(p.deductions*.3))}</span></div>
+    <div class="slip-total"><span>Net Salary</span><span>${fmtPKR(p.net)}</span></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:16px">
+      <button class="btn btn-primary" onclick="closeModal()"><i class="fas fa-print"></i> Print Slip</button>
+    </div>
+  `);
+}
+
+/* ════════════════════════════════════════
+   REPORTS
+════════════════════════════════════════ */
+function renderReports(el) {
+  el.innerHTML = `
+  <div class="page-header">
+    <div class="page-header-left"><h2>Reports & Analytics</h2><p>Overview of school performance metrics</p></div>
+    <div class="page-header-right">
+      <select class="form-control" style="width:auto;min-width:140px"><option>June 2026</option><option>May 2026</option><option>April 2026</option></select>
+      <button class="btn btn-primary"><i class="fas fa-file-pdf"></i> Export PDF</button>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <h3 style="font-size:15px;font-weight:700;margin-bottom:12px"><i class="fas fa-chart-line" style="color:var(--primary);margin-right:8px"></i>Attendance Trends</h3>
+      <div class="chart-placeholder"><i class="fas fa-chart-line"></i><span>Attendance Trend Chart</span></div>
+    </div>
+    <div class="card">
+      <h3 style="font-size:15px;font-weight:700;margin-bottom:12px"><i class="fas fa-chart-bar" style="color:var(--purple);margin-right:8px"></i>Student Performance</h3>
+      <div class="chart-placeholder" style="background:linear-gradient(135deg,var(--purple-light),#ede9fe)"><i class="fas fa-chart-bar" style="color:var(--purple)"></i><span style="color:var(--purple)">Performance Distribution</span></div>
+    </div>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <h3 style="font-size:15px;font-weight:700;margin-bottom:12px"><i class="fas fa-money-bill-wave" style="color:var(--success);margin-right:8px"></i>Fee Collection</h3>
+      <div class="chart-placeholder" style="height:160px;background:linear-gradient(135deg,var(--success-light),#d1fae5)"><i class="fas fa-chart-pie" style="color:var(--success)"></i><span style="color:var(--success)">Fee Overview</span></div>
+      <div style="margin-top:12px">
+        ${[{l:'Collected',v:87,c:'var(--success)'},{l:'Pending',v:10,c:'var(--warning)'},{l:'Overdue',v:3,c:'var(--danger)'}].map(r=>`
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:12.5px">
+            <div style="width:10px;height:10px;border-radius:50%;background:${r.c};flex-shrink:0"></div>
+            <span style="flex:1">${r.l}</span><span style="font-weight:700">${r.v}%</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="font-size:15px;font-weight:700;margin-bottom:12px"><i class="fas fa-chart-area" style="color:var(--accent);margin-right:8px"></i>Revenue Overview</h3>
+      <div class="chart-placeholder" style="height:160px;background:linear-gradient(135deg,var(--accent-light),#fef3c7)"><i class="fas fa-chart-area" style="color:var(--accent)"></i><span style="color:var(--accent)">Monthly Revenue</span></div>
+      <div style="margin-top:12px;font-size:13px">
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #e5e7eb"><span>Jun 2026</span><span style="font-weight:700">PKR 3.5M</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0"><span>May 2026</span><span style="font-weight:700">PKR 3.3M</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="font-size:15px;font-weight:700;margin-bottom:12px"><i class="fas fa-wallet" style="color:var(--purple);margin-right:8px"></i>Salary Expenses</h3>
+      <div class="chart-placeholder" style="height:160px;background:linear-gradient(135deg,var(--purple-light),#ede9fe)"><i class="fas fa-chart-column" style="color:var(--purple)"></i><span style="color:var(--purple)">Salary Breakdown</span></div>
+      <div style="margin-top:12px;font-size:13px">
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #e5e7eb"><span>Jun 2026</span><span style="font-weight:700">PKR 2.9M</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0"><span>May 2026</span><span style="font-weight:700">PKR 2.9M</span></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ════════════════════════════════════════
+   NOTIFICATIONS
+════════════════════════════════════════ */
+function renderNotifications(el) {
+  const notifs = [
+    {icon:'fa-bell',bg:'var(--primary-light)',color:'var(--primary)',title:'Exam Schedule Published',body:'Mid Term exams scheduled for June 15–20. All teachers must submit question papers by June 10.',time:'10 min ago',unread:true},
+    {icon:'fa-money-bill-wave',bg:'var(--success-light)',color:'var(--success)',title:'Fee Payment Received',body:'PKR 8,500 received from Ali Hassan (STU001) for June 2026.',time:'1 hr ago',unread:true},
+    {icon:'fa-file-alt',bg:'var(--warning-light)',color:'var(--warning)',title:'Homework Reminder — Grade 7-A',body:'Essay Writing assignment due June 8. Only 15 of 25 students have submitted.',time:'2 hr ago',unread:true},
+    {icon:'fa-wallet',bg:'var(--purple-light)',color:'var(--purple)',title:'Salary Processing Alert',body:'June 2026 payroll processing started. Salaries will be transferred by June 5.',time:'Today, 9:00 AM',unread:false},
+    {icon:'fa-user-plus',bg:'var(--success-light)',color:'var(--success)',title:'New Student Enrolled',body:'Zara Imtiaz has been enrolled in Grade 6-A. Roll No. assigned: 103.',time:'Yesterday',unread:false},
+    {icon:'fa-exclamation-circle',bg:'var(--danger-light)',color:'var(--danger)',title:'Fee Overdue Alert',body:'Bilal Akhtar (STU005) fee is overdue. Last reminder sent on May 28.',time:'Yesterday',unread:false},
+  ];
+  el.innerHTML = `
+  <div class="page-header">
+    <div class="page-header-left"><h2>Notifications</h2><p>3 unread notifications</p></div>
+    <div class="page-header-right"><button class="btn btn-outline"><i class="fas fa-check-double"></i> Mark All Read</button></div>
+  </div>
+  <div>
+    ${notifs.map(n=>`
+      <div class="notif-item${n.unread?' unread':''}">
+        <div class="notif-icon" style="background:${n.bg};color:${n.color}"><i class="fas ${n.icon}"></i></div>
+        <div class="notif-body">
+          <strong>${n.title}${n.unread?` <span style="display:inline-block;width:7px;height:7px;background:var(--primary);border-radius:50%;margin-left:4px;vertical-align:middle"></span>`:''}</strong>
+          <span>${n.body}</span>
+        </div>
+        <div class="notif-meta">${n.time}</div>
+      </div>
+    `).join('')}
+  </div>`;
+}
+
+/* ════════════════════════════════════════
+   SETTINGS
+════════════════════════════════════════ */
+function renderSettings(el) {
+  el.innerHTML = `
+  <div class="page-header">
+    <div class="page-header-left"><h2>Settings</h2><p>Manage school and system preferences</p></div>
+    <div class="page-header-right"><button class="btn btn-primary"><i class="fas fa-save"></i> Save Changes</button></div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="settings-section">
+        <h4>School Information</h4>
+        <div class="form-group"><label>School Name</label><input class="form-control" value="Skardu Model Public School"></div>
+        <div class="form-row">
+          <div class="form-group"><label>Principal</label><input class="form-control" value="Dr. Sarah Ahmed"></div>
+          <div class="form-group"><label>Contact</label><input class="form-control" value="+92-581-450123"></div>
+        </div>
+        <div class="form-group"><label>Address</label><input class="form-control" value="Main Bazaar Road, Skardu, Gilgit-Baltistan"></div>
+        <div class="form-row">
+          <div class="form-group"><label>Academic Year</label><input class="form-control" value="2025–2026"></div>
+          <div class="form-group"><label>Currency</label><select class="form-control"><option>PKR — Pakistani Rupee</option></select></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="settings-section">
+        <h4>Notifications & Alerts</h4>
+        ${[
+          {label:'Fee Due Alerts',sub:'Send reminders 3 days before due date',on:true},
+          {label:'Attendance Alerts',sub:'Alert parents when child is absent',on:true},
+          {label:'Exam Reminders',sub:'Notify students of upcoming exams',on:true},
+          {label:'Salary Alerts',sub:'Alert when payroll is processed',on:false},
+          {label:'Assignment Reminders',sub:'Remind students of due dates',on:true},
+        ].map(s=>`
+          <div class="setting-row">
+            <div class="setting-info"><strong>${s.label}</strong><span>${s.sub}</span></div>
+            <div class="toggle${s.on?' on':''}" onclick="this.classList.toggle('on')"></div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ════════════════════════════════════════
+   MODAL HELPERS
+════════════════════════════════════════ */
+function openModal(title, body) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = body;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+document.getElementById('modalOverlay').addEventListener('click', function(e) {
+  if(e.target === this) closeModal();
+});
+
+/* ════════════════════════════════════════
+   SIDEBAR TOGGLE
+════════════════════════════════════════ */
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('open');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+}
+
+/* ════════════════════════════════════════
+   START
+════════════════════════════════════════ */
+init();
+</script>
+</body>
+</html>
